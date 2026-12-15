@@ -5,8 +5,11 @@ package org.exampleapp;
  * 
  * @author Mike Haller
  */
-public class ParameterObject
+public class ParameterObject implements java.io.Serializable
 {
+
+   private static final long serialVersionUID = 1L;
+
 
    private Long id;
 
