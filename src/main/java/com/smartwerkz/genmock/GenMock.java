@@ -34,7 +34,7 @@ import java.util.Map;
 
 /**
  * Same as EasyMock, but with additional logging.
- * 
+ *
  * @author Mike Haller
  */
 public final class GenMock implements InvocationHandler {

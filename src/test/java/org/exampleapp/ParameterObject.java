@@ -17,7 +17,7 @@ package org.exampleapp;
 
 /**
  * An example mutable object.
- * 
+ *
  * @author Mike Haller
  */
 public class ParameterObject implements java.io.Serializable

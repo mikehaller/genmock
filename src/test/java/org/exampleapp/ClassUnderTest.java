@@ -24,7 +24,7 @@ public class ClassUnderTest {
 	public ClassUnderTest(ILegacySystem tobeMocked) {
 		this.tobeMocked = tobeMocked;
 	}
-	
+
 	public void performSomeOperationsOnTheMock() {
 		tobeMocked.calculateSomething(1, new BigDecimal("5"));
 		ParameterObject aParameter = new ParameterObject();
@@ -32,5 +32,5 @@ public class ClassUnderTest {
 		tobeMocked.changeParameter(aParameter);
 		tobeMocked.doSomethingWithoutArguments();
 	}
-	
+
 }

@@ -75,7 +75,7 @@ public class ExamplesTest
    /**
     * Shows how to use Behaviour Adapter to add behaviour to Mocks, such as modifying a by-reference
     * parameter.
-    * 
+    *
     * @throws Exception
     */
    @Test
