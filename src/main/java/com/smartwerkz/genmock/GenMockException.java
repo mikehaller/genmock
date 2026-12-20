@@ -15,10 +15,19 @@
  */
 package com.smartwerkz.genmock;
 
+/**
+ * Thrown when a mock is used incorrectly, e.g. more calls than recorded.
+ */
 public class GenMockException extends RuntimeException {
 
 	private static final long serialVersionUID = 1L;
 
+	/**
+	 * Creates the exception.
+	 *
+	 * @param message
+	 *            the detail message
+	 */
 	public GenMockException(String message) {
 		super(message);
 	}

@@ -30,7 +30,12 @@ final class MockDetails {
 	private final List<MethodWrapper> expectedMethodCalls = new ArrayList<MethodWrapper>();
 
 	/**
+	 * Creates the tracking details for a mock.
+	 *
 	 * @param genMock
+	 *            the owning GenMock instance
+	 * @param mockedInterface
+	 *            the interface being mocked
 	 */
 	MockDetails(GenMock genMock, Class<?> mockedInterface) {
 		this.genMock = genMock;
@@ -58,10 +63,10 @@ final class MockDetails {
 	}
 
 	/**
-	 * 
+	 * Verifies that the actual method calls match the recorded ones.
+	 *
 	 * @throws MockVerifyException
 	 *             when the mock was not called correctly
-	 * 
 	 */
 	public void verify() {
 		if (expectedMethodCalls.size() != actualMethodCalls.size()) {

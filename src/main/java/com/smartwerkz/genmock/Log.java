@@ -15,14 +15,40 @@
  */
 package com.smartwerkz.genmock;
 
+/**
+ * Logging abstraction used to trace mock behavior.
+ */
 public interface Log {
 
+	/**
+	 * Logs a warning.
+	 *
+	 * @param message
+	 *            the message to log
+	 */
 	void warn(String message);
 
+	/**
+	 * Logs an error.
+	 *
+	 * @param message
+	 *            the message to log
+	 */
 	void error(String message);
 
+	/**
+	 * Logs a debug message.
+	 *
+	 * @param message
+	 *            the message to log
+	 */
 	void debug(String message);
 
+	/**
+	 * Returns whether debug logging is enabled.
+	 *
+	 * @return true if debug messages should be logged
+	 */
 	boolean isDebugEnabled();
 
 }

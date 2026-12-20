@@ -64,15 +64,15 @@ public final class GenMock implements InvocationHandler {
 	}
 
 	/**
-	 * Performs a deep array comparison with equals(), but ignored Dates and
+	 * Performs a deep array comparison with equals(), but ignores Dates and
 	 * Calendars.
-	 * 
+	 *
 	 * @param args
-	 *            base arary
-	 * @param other
+	 *            base array
+	 * @param args2
 	 *            array to compare with
-	 * @return true if both arrays contain same data (deep compare), but Date
-	 *         objects are ignored for convenience.
+	 * @return true if both arrays contain the same data (deep compare); Date
+	 *         objects are ignored for convenience
 	 */
 	public boolean deepArrayEqualsIgnoringDates(Object[] args, Object[] args2) {
 		for (int i = 0; i < args.length; i++) {
@@ -168,9 +168,22 @@ public final class GenMock implements InvocationHandler {
 	}
 
 	/**
-	 * 
-	 * Internal only
-	 * 
+	 * Internal only. Handles every invocation on a mock proxy.
+	 *
+	 * @param proxy
+	 *            the mock proxy the method was called on
+	 * @param method
+	 *            the mocked method that was called
+	 * @param args
+	 *            the arguments of the call
+	 * @return in recording mode the default return value, in replay mode the
+	 *         expected return value recorded earlier
+	 * @throws GenMockException
+	 *             if more calls happened than were recorded
+	 * @throws IllegalStateException
+	 *             if the instance is in an invalid mode
+	 * @throws Throwable
+	 *             if the invocation cannot be processed
 	 */
 	public Object invoke(final Object proxy, final Method method,
 			final Object[] args) throws Throwable {
@@ -242,9 +255,10 @@ public final class GenMock implements InvocationHandler {
 	}
 
 	/**
-	 * 
-	 * Switches to replay mode
-	 * 
+	 * Switches from recording mode to replay mode.
+	 *
+	 * @throws IllegalStateException
+	 *             if not previously in recording mode
 	 */
 	public void replay() {
 		if (currentMode == Mode.RECORDING) {
@@ -254,6 +268,16 @@ public final class GenMock implements InvocationHandler {
 		}
 	}
 
+	/**
+	 * Verifies that all mocks of this instance were called exactly as recorded.
+	 *
+	 * @throws IllegalStateException
+	 *             if not in replay mode
+	 * @throws MockVerifyException
+	 *             if the number of method calls differs
+	 * @throws MockWrongMethodCallException
+	 *             if a method was called with unexpected arguments
+	 */
 	public void verify() {
 		if (currentMode != Mode.REPLAYING) {
 			throw new IllegalStateException("Must be in replay mode");
@@ -266,21 +290,58 @@ public final class GenMock implements InvocationHandler {
 		}
 	}
 
+	/**
+	 * Returns the number of calls actually recorded for a mock in replay mode.
+	 *
+	 * @param object
+	 *            the mock
+	 * @return the number of actual method calls
+	 */
 	public long getActualMethodCalls(final Object object) {
 		final MockDetails mockDetails = mocks.get(object);
 		return mockDetails.getActualMethodCalls();
 	}
 
+	/**
+	 * Returns the number of expected calls recorded for a mock.
+	 *
+	 * @param object
+	 *            the mock
+	 * @return the number of expected method calls
+	 */
 	public long getExpectedMethodCalls(final Object object) {
 		final MockDetails mockDetails = mocks.get(object);
 		return mockDetails.getExpectedMethodCalls();
 	}
 
+	/**
+	 * Sets the return value for the last expected method call.
+	 *
+	 * @param object
+	 *            the mock
+	 * @param returnValue
+	 *            the value the mocked method should return
+	 * @throws IllegalStateException
+	 *             if not in recording mode
+	 */
 	public void addExpectedReturnValue(final Object object,
 			final Object returnValue) {
 		addExpectedReturnValue(object, returnValue, false);
 	}
 
+	/**
+	 * Sets the return value for the last expected method call, optionally
+	 * round-tripping it through serialization to obtain an independent copy.
+	 *
+	 * @param object
+	 *            the mock
+	 * @param returnValue
+	 *            the value the mocked method should return
+	 * @param serialize
+	 *            if true, the return value is serialized and deserialized first
+	 * @throws IllegalStateException
+	 *             if not in recording mode
+	 */
 	public void addExpectedReturnValue(final Object object,
 			final Object returnValue, boolean serialize) {
 		if (currentMode != Mode.RECORDING) {

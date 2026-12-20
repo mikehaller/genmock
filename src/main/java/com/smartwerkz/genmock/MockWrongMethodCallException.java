@@ -15,10 +15,21 @@
  */
 package com.smartwerkz.genmock;
 
+/**
+ * Thrown when a mocked method was called with unexpected arguments.
+ */
 public class MockWrongMethodCallException extends RuntimeException {
 
 	private static final long serialVersionUID = 1L;
 
+	/**
+	 * Creates the exception.
+	 *
+	 * @param expected
+	 *            the recorded method call
+	 * @param actual
+	 *            the call that actually happened
+	 */
 	public MockWrongMethodCallException(MethodWrapper expected,
 			MethodWrapper actual) {
 		super(buildMessage(expected, actual));

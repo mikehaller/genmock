@@ -26,5 +26,15 @@ package com.smartwerkz.genmock;
 public interface IMockBehaviour
 {
 
+   /**
+    * Called for every invocation on the attached mock.
+    *
+    * @param mockedObject
+    *            the mock the method was called on
+    * @param method
+    *            the recorded method call
+    * @param mockDetails
+    *            the tracking details of the mock
+    */
    public void onInvocation(Object mockedObject, MethodWrapper method, MockDetails mockDetails);
 }

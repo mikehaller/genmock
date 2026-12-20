@@ -15,8 +15,17 @@
  */
 package com.smartwerkz.genmock;
 
+/**
+ * Thrown by verify() when the actual calls do not match the recorded ones.
+ */
 public class MockVerifyException extends RuntimeException {
 
+	/**
+	 * Creates the exception.
+	 *
+	 * @param message
+	 *            the detail message
+	 */
 	public MockVerifyException(String message) {
 		super(message);
 	}

@@ -1,0 +1,43 @@
+# Pre-commit linters for GenMock.
+#
+# Install once per clone:
+#
+#     pip install pre-commit   # or: pipx install pre-commit
+#     pre-commit install
+#
+# Run on everything manually:
+#
+#     pre-commit run --all-files
+repos:
+  # Generic file hygiene
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+      - id: check-merge-conflict
+
+  # Java + javadoc via Checkstyle (same config and version as `mvn verify`)
+  - repo: local
+    hooks:
+      - id: checkstyle
+        name: checkstyle (java + javadoc)
+        entry: mvn -q -B checkstyle:check
+        language: system
+        pass_filenames: false
+        files: \.java$
+
+      - id: javadoc
+        name: javadoc (doclint)
+        entry: mvn -q -B javadoc:javadoc
+        language: system
+        pass_filenames: false
+        files: \.java$
+
+  # Markdown
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.50.1
+    hooks:
+      - id: markdownlint
