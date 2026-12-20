@@ -1,40 +1,66 @@
-> **Archive notice:** This project is an archive of experiments from 20+ years
-> ago. It is not a mature project, is not maintained, and is provided as-is
-> for historical reference.
->
-> **Legal notice:** This project is **not legally cleared for open-sourcing**.
-> Any license file in this repository is historical and does not grant rights
-> of reuse.
+# GenMock
 
-# Smartwerkz GenMock
+A small Java mock framework built on `java.lang.reflect.Proxy`, in the
+tradition of EasyMock/JMock: record expected calls, replay them against
+your code under test, then verify. Everything a mock does is traced with
+numbered log output, so you can see exactly what your tests recorded and
+replayed.
 
-A Java mock framework providing **mock proxy creation**, **extensive
-logging**, and **test setup support**.
+- Zero runtime dependencies
+- Java 17+, single module, ~800 lines of core
 
-## Features
+## Quick start
 
-- **Record/replay/verify** lifecycle — same model as EasyMock/JMock
-- **`IMockBehaviour` hooks** — inject custom callbacks before and after
-  mocked method invocations
-- **Detailed logging** — understand exactly what your mocks do during tests
-- Zero external dependencies
+```java
+GenMock genMock = new GenMock();
+ILegacySystem legacySystem = genMock.createMock(ILegacySystem.class);
 
-## History
+// Record: expect one argument-less call
+legacySystem.doSomethingWithoutArguments();
 
-Developed around **2008** by Mike Haller as a streamlined, Maven-ized
-replacement for his earlier **SmartMock** project (see `github.com/mikehaller/smartmock`).
+// Replay: run the code under test
+genMock.replay();
+MyLegacyClient cut = new MyLegacyClient();
+cut.legacySystem = legacySystem;
+cut.doesSomething();
 
-GenMock dropped SmartMock's ambitious `javax.mock` standardization layer
-and the ObjectGraphDiff comparison engine to focus purely on a reliable,
-well-tested mock core with CI (Continuum, Cobertura, PMD, FindBugs).
+// Verify: fail the test if the call counts differ
+genMock.verify();
+```
 
-## Building
+More details, including return values and argument matching, in
+[docs/usage.md](docs/usage.md).
+
+## Build and test
 
 Requires Java 17+ and Maven:
 
 ```sh
-mvn package
+mvn verify
 ```
+
+`verify` runs the unit tests, Checkstyle (including javadoc rules for the
+public API), and the Javadoc tool with doclint.
+
+## Linting
+
+Pre-commit hooks cover Java/javadoc (Checkstyle via Maven) and Markdown
+(markdownlint), plus basic file hygiene:
+
+```sh
+pip install pre-commit
+pre-commit install
+pre-commit run --all-files
+```
+
+See [docs/development.md](docs/development.md) for details.
+
+## History
+
+GenMock was developed around 2008 as a streamlined, Maven-ized replacement
+for the earlier SmartMock project. It dropped SmartMock's `javax.mock`
+standardization layer to focus purely on a reliable, well-tested mock core.
+It is a single-author experiment and is not actively maintained.
 
 ## License
 
