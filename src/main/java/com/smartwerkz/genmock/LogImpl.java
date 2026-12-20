@@ -29,6 +29,7 @@ class LogImpl implements Log {
 		sb.append(clazzName);
 		sb.append(": ");
 		sb.append(message);
+		System.out.println(sb);
 	}
 
 	public void error(final String message) {

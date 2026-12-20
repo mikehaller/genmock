@@ -31,19 +31,13 @@ public final class GenMock implements InvocationHandler {
 	private Mode currentMode = Mode.RECORDING;
 
 	/**
-	 * 
-	 * Creates a new Mock.
-	 * 
-	 * 
-	 * 
+	 * Creates a new mock for the given interface.
+	 *
 	 * @param <T>
 	 *            the interface to mock
-	 * 
 	 * @param clazz
 	 *            the interface class to mock
-	 * 
-	 * @return a Mock object
-	 * 
+	 * @return a new mock object
 	 */
 	@SuppressWarnings("unchecked")
 	public <T> T createMock(final Class<T> clazz) {
@@ -212,7 +206,6 @@ public final class GenMock implements InvocationHandler {
 			Class<?> returnType = method.getReturnType();
 			if (returnType == void.class) {
 				log.debug("\tMethod without return value (void return type)");
-				// mockDetails.verifyLatestMethodCall();
 				return null;
 			}
 			final Object returnValue = mockDetails.getExpectedReturnValue();
@@ -227,7 +220,6 @@ public final class GenMock implements InvocationHandler {
 			if (returnValue == null) {
 				log.debug("Returning null");
 			}
-			// mockDetails.verifyLatestMethodCall();
 			return returnValue;
 		}
 		throw new IllegalStateException(
@@ -251,8 +243,7 @@ public final class GenMock implements InvocationHandler {
 		if (currentMode != Mode.REPLAYING) {
 			throw new IllegalStateException("Must be in replay mode");
 		}
-		// TODO: Check if previously in replay() mode
-		// All mocks must have been call
+		// All mocks must have been called
 		final Collection<MockDetails> mockDetails = mocks.values();
 		for (final MockDetails mockDetail : mockDetails) {
 			log.debug("Verifying: " + mockDetail);
